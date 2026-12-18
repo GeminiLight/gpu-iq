@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://gpuiq.tianfu.wang/og-card.png" />
 <meta name="twitter:image:alt" content="大模型智卡比指数榜 · GPU-IQ Index：Score per 10k B300e" />
 
-<link rel="stylesheet" href="styles.css?v=22" />
+<link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
 
@@ -113,7 +113,7 @@
           <span class="kicker-slogan" data-i18n="pillSlogan">Make 国模 Great Again</span>
         </div>
         <h1 class="hero-title" data-i18n="heroTitle">大模型智卡比指数榜</h1>
-        <p class="hero-formula" data-i18n="heroFormula">厂商最强模型 AA Intelligence Index v5.0.2 评分 ÷ 可用等效 NVIDIA B300 卡数（万张）</p>
+        <p class="hero-formula" data-i18n="heroFormula">每万张等效 B300 产出的 AA 综合能力分</p>
       </div>
 
       <div class="hero-stats" aria-label="Key metrics">
@@ -146,14 +146,7 @@
   <!-- Section 1 — AA-Native Vertical Ranking Chart -->
   <section class="panel" id="ranking" aria-labelledby="rankingTitle">
     <div class="panel-head">
-      <div class="panel-head-left">
-        <h2 class="panel-title" id="rankingTitle" data-i18n="rankTitle">智卡比指数排行</h2>
-      </div>
-      <div class="panel-meta">
-        <span class="meta-main" data-i18n="rankMetaRight">AA v5.0.2 × CTS Compute</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="meta-sub" data-i18n="rankMetaSub">2026-12-16 实测</span>
-      </div>
+      <h2 class="panel-title" id="rankingTitle" data-i18n="rankTitle">智卡比指数排行</h2>
     </div>
 
     <div class="chart-controls">
@@ -193,28 +186,18 @@
     </div>
     <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
 
-    <div class="panel-foot bar-footnote">
-      <span id="barUnitHint">单位：分 / 万张等效 B300 · 越高代表单位算力模型产出越高</span>
+    <div class="bar-footnote-clean" id="barFootnoteRow">
       <span class="fn-meta" id="footnoteMeta"><span class="swatch-checkered-blue" aria-hidden="true"></span><span data-i18n="footnoteMeta">棋盘纹代表暂无公开 API</span></span>
     </div>
   </section>
 
   <!-- Section 2 — Authentic Artificial Analysis Models Leaderboard -->
   <section class="panel panel-leaderboard" id="table" aria-labelledby="tableTitle">
-    <div class="panel-head">
-      <div class="panel-head-left">
+    <div class="panel-head panel-head-inline">
+      <div class="panel-head-left lb-head-left">
         <h2 class="panel-title" id="tableTitle" data-i18n="tableTitle">模型总榜</h2>
-        <p class="panel-sub" data-i18n="tableSubtitle">点击列标题排序 · 点击任意行展开完整拆解或载入沙盒推演</p>
+        <span class="lb-count" id="tableCountShown">11 / 11</span>
       </div>
-      <div class="panel-meta">
-        <span class="meta-main" id="tableMetaRight">11 家厂商</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="meta-sub" data-i18n="tableMetaSub">2026-12-16 实测</span>
-      </div>
-    </div>
-
-    <!-- AA-Native Filter & Search Toolbar -->
-    <div class="lb-toolbar">
       <div class="lb-search-wrap">
         <svg class="lb-search-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.4"/>
@@ -222,19 +205,6 @@
         </svg>
         <input class="lb-search" id="tableSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索厂商或模型..." data-i18n-placeholder="tableSearchPlaceholder" />
         <button class="lb-search-clear" id="tableSearchClear" type="button" hidden aria-label="Clear">×</button>
-      </div>
-
-      <div class="lb-toolbar-right">
-        <div class="filter-rail" role="group" aria-label="Leaderboard region filter">
-          <button type="button" class="filter-pill active" data-region="all" aria-pressed="true" data-i18n="filterAll">全部</button>
-          <button type="button" class="filter-pill" data-region="cn" aria-pressed="false" data-i18n="filterCn">中国</button>
-          <button type="button" class="filter-pill" data-region="us" aria-pressed="false" data-i18n="filterUs">美国</button>
-        </div>
-        <button type="button" class="open-toggle" data-open-toggle="true" aria-pressed="false">
-          <span class="ot-dot" aria-hidden="true"></span>
-          <span data-i18n="filterOpen">开源权重</span>
-        </button>
-        <span class="lb-count" id="tableCountShown">显示 11 / 11 家厂商</span>
       </div>
     </div>
 
@@ -289,28 +259,17 @@
       </div>
     </div>
     <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
-
-    <div class="panel-foot" data-i18n="tableFootnote">智卡比 = AA v5.0.2 显示分 ÷ 等效 B300 卡数（万张），保留两位小数；比值并列同排名。</div>
   </section>
 
   <!-- Section 3 — Frontier Scatter Plot -->
   <section class="panel" id="scatter" aria-labelledby="scatterTitle">
-    <div class="panel-head">
-      <div class="panel-head-left">
-        <h2 class="panel-title" id="scatterTitle" data-i18n="scatterTitle">前沿散点：能力分 vs 等效算力</h2>
-      </div>
-      <div class="panel-meta">
-        <span class="meta-main" data-i18n="scatterMetaRight">AA v5.0.2 × CTS Compute</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="meta-sub" data-i18n="scatterMetaSub">2026-12-16 实测</span>
+    <div class="panel-head panel-head-inline">
+      <h2 class="panel-title" id="scatterTitle" data-i18n="scatterTitle">前沿散点：能力分 vs 等效算力</h2>
+      <div class="scatter-legend-top">
+        <span class="lg-item"><span class="swatch-mint" aria-hidden="true"></span><span data-i18n="legendMint">高智卡比优势区</span></span>
+        <span class="lg-item"><span class="swatch-pareto" aria-hidden="true"></span><span data-i18n="legendPareto">帕累托前沿</span></span>
       </div>
     </div>
-
-    <div class="scatter-legend-top">
-      <span class="lg-item"><span class="swatch-mint" aria-hidden="true"></span><span data-i18n="legendMint">高智卡比优势区（Most attractive quadrant）</span></span>
-      <span class="lg-item"><span class="swatch-pareto" aria-hidden="true"></span><span data-i18n="legendPareto">帕累托前沿（公开 API 模型）</span></span>
-    </div>
-    <div class="legend-creators" id="scatterCreators"></div>
 
     <div class="scatter-scroll">
       <div class="plot-shell" id="scatterShell">
@@ -319,25 +278,15 @@
       </div>
     </div>
     <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
-
-    <div class="panel-foot" data-i18n="scatterFootnote">横轴为等效 B300 卡数对数刻度，括号内为智卡比（分/万卡）；帕累托前沿由公开 API 模型动态计算，沙盒改分会实时重算。</div>
   </section>
 
   <!-- Section 4 — Cohesive Swiss Light-Mode "What If" Sandbox -->
   <section class="panel" id="simulator" aria-labelledby="simTitle">
     <div class="panel-head">
-      <div class="panel-head-left">
-        <h2 class="panel-title" id="simTitle" data-i18n="simTitle">「假设上榜」沙盒</h2>
-        <p class="panel-sub" data-i18n="simSubtitle">一键推演热门假设，或亲手捏一家实验室，实时看它挤进榜单第几名</p>
-      </div>
-      <div class="panel-meta">
-        <span class="meta-main" data-i18n="simMetaRight">Interactive Studio</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="meta-sub" data-i18n="simMetaSub">仅在当前浏览器生效</span>
-      </div>
+      <h2 class="panel-title" id="simTitle" data-i18n="simTitle">「假设上榜」沙盒</h2>
     </div>
 
-    <div class="sim-top">
+    <div class="sim-top" id="simTop" hidden>
       <div class="sim-status" id="simStatus" role="status" aria-live="polite">当前显示真实数据（2026-12-16 实测）</div>
       <div class="sim-top-actions">
         <a class="jump-btn" id="simJumpBtn" href="#ranking" hidden>
@@ -408,7 +357,6 @@
           <div class="quick-chips" role="group" aria-label="AA score anchors">
             <button type="button" class="qchip" data-set-aa="41" data-i18n="qAa41">41 · DeepSeek</button>
             <button type="button" class="qchip" data-set-aa="47" data-i18n="qAa47">47 · Kimi</button>
-            <button type="button" class="qchip" data-set-aa="55" data-i18n="qAa55">55 · 突破线</button>
             <button type="button" class="qchip" data-set-aa="65" data-i18n="qAa65">65 · Claude</button>
           </div>
         </div>
@@ -425,9 +373,7 @@
           <input class="range" id="simGpu" type="range" min="1" max="250" step="0.5" value="10" />
           <div class="quick-chips" role="group" aria-label="GPU fleet anchors">
             <button type="button" class="qchip" data-set-gpu="3.5" data-i18n="qGpu3">3.5万 · DeepSeek</button>
-            <button type="button" class="qchip" data-set-gpu="11" data-i18n="qGpu11">11万 · Qwen</button>
             <button type="button" class="qchip" data-set-gpu="35" data-i18n="qGpu35">35万 · 字节</button>
-            <button type="button" class="qchip" data-set-gpu="110" data-i18n="qGpu110">110万 · Meta</button>
             <button type="button" class="qchip" data-set-gpu="180" data-i18n="qGpu180">180万 · OpenAI</button>
           </div>
         </div>
@@ -461,10 +407,6 @@
           <div class="ladder-head" data-i18n="neighborsTitle">实时排位梯队</div>
           <div class="ladder-list" id="simNeighbors"></div>
         </div>
-
-        <div class="stage-foot">
-          <span class="stage-formula" id="simPreviewFormula">50 分 ÷ 10 万张 = 5.00 分/万卡</span>
-        </div>
       </div>
     </div>
 
@@ -476,88 +418,9 @@
 
   <!-- Section 5 — Clean Editorial Methodology & Sources -->
   <section class="panel" id="methodology" aria-labelledby="methodTitle">
-    <div class="panel-head">
-      <div class="panel-head-left">
-        <h2 class="panel-title" id="methodTitle" data-i18n="methodTitle">口径说明与数据来源</h2>
-        <p class="panel-sub" data-i18n="methodSubtitle">一图看懂计算逻辑、40 倍差距来源与两大数据出处</p>
-      </div>
-      <div class="panel-meta">
-        <span class="meta-main" data-i18n="methodMetaRight">Methodology &amp; Sources</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="meta-sub" data-i18n="methodMetaSub">更新于 2026-12-16</span>
-      </div>
-    </div>
-
-    <!-- Formula + Clean Split Anatomy (Zero nested card soup, zero label overlap) -->
-    <div class="method-anatomy">
-      <div class="anatomy-eq-bar">
-        <div class="formula-eq">
-          <span class="eq-lhs" data-i18n="eqLhs">智卡比指数</span>
-          <span class="eq-op">=</span>
-          <span class="eq-term" data-i18n="eqNum">AA v5.0.2 能力分</span>
-          <span class="eq-op">÷</span>
-          <span class="eq-term" data-i18n="eqDen">可用等效 B300（万张）</span>
-        </div>
-        <span class="anatomy-callout" data-i18n="anatomyGap">同一把尺子下，榜首与 180 万卡巨头相差约 40×</span>
-      </div>
-
-      <div class="anatomy-compare">
-        <div class="anat-col" style="--lab:#047AFE">
-          <div class="anat-head">
-            <img class="anat-logo kimi-clip" src="logos/kimi.jpg" alt="Kimi" />
-            <div class="anat-title-wrap">
-              <div class="anat-name">Kimi K3.1 Pro</div>
-              <div class="anat-role" data-i18n="anatKimiRole">智卡比 #1 · 小集群高产出</div>
-            </div>
-            <div class="anat-result">14.24</div>
-          </div>
-          <div class="anat-bars">
-            <div class="anat-row">
-              <span class="anat-k" data-i18n="anatScore">AA 能力分</span>
-              <span class="anat-track"><i style="width:72%;background:#18181B"></i></span>
-              <span class="anat-v">47</span>
-            </div>
-            <div class="anat-row">
-              <span class="anat-k" data-i18n="anatGpu">等效 B300</span>
-              <span class="anat-track"><i style="width:2.5%;background:#A1A1AA"></i></span>
-              <span class="anat-v" data-i18n="anatKimiGpu">3.3 万</span>
-            </div>
-            <div class="anat-row is-emph">
-              <span class="anat-k" data-i18n="anatRatio">每万卡产出</span>
-              <span class="anat-track"><i style="width:100%;background:#047AFE"></i></span>
-              <span class="anat-v" style="color:#047AFE">14.24</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="anat-col" style="--lab:#CC785C">
-          <div class="anat-head">
-            <img class="anat-logo" src="logos/anthropic.svg" alt="Anthropic" />
-            <div class="anat-title-wrap">
-              <div class="anat-name">Claude Fable 5.2</div>
-              <div class="anat-role" data-i18n="anatAnthRole">AA 原榜 #1 · 54.5× 算力规模</div>
-            </div>
-            <div class="anat-result">0.36</div>
-          </div>
-          <div class="anat-bars">
-            <div class="anat-row">
-              <span class="anat-k" data-i18n="anatScore">AA 能力分</span>
-              <span class="anat-track"><i style="width:100%;background:#18181B"></i></span>
-              <span class="anat-v">65</span>
-            </div>
-            <div class="anat-row">
-              <span class="anat-k" data-i18n="anatGpu">等效 B300</span>
-              <span class="anat-track"><i style="width:100%;background:#A1A1AA"></i></span>
-              <span class="anat-v" data-i18n="anatAnthGpu">180 万</span>
-            </div>
-            <div class="anat-row is-emph">
-              <span class="anat-k" data-i18n="anatRatio">每万卡产出</span>
-              <span class="anat-track"><i style="width:3%;background:#CC785C"></i></span>
-              <span class="anat-v" style="color:#CC785C">0.36</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="panel-head panel-head-inline">
+      <h2 class="panel-title" id="methodTitle" data-i18n="methodTitle">口径说明与数据来源</h2>
+      <span class="eq-inline-pill" data-i18n="eqInline">智卡比 = AA v5.0.2 评分 ÷ 等效 B300（万张）</span>
     </div>
 
     <!-- 2 Crisp Publication-Grade Real-Data Diagrams -->
@@ -722,13 +585,7 @@
           <span class="source-ext" aria-hidden="true">artificialanalysis.ai ↗</span>
         </div>
         <div class="source-name">Artificial Analysis Intelligence Index v5.0.2</div>
-        <div class="source-meta-line">
-          <span data-i18n="src1P1">2026-12-16 实测</span>
-          <span class="sm-dot" aria-hidden="true">·</span>
-          <span data-i18n="src1P2">主榜用整数显示分</span>
-          <span class="sm-dot" aria-hidden="true">·</span>
-          <span data-i18n="src1P3">悬浮含精确分与 API 成本</span>
-        </div>
+        <p class="source-desc" data-i18n="src1Desc">2026-12-16 实测，采用主榜显示分（悬停或展开可查看精确分与 API 成本）</p>
       </a>
 
       <a class="source-card" href="https://techstatecraft.org/compute/" target="_blank" rel="noopener noreferrer">
@@ -740,17 +597,11 @@
           <span class="source-ext" aria-hidden="true">techstatecraft.org ↗</span>
         </div>
         <div class="source-name">CTS · A US-China Net Assessment in AI Compute</div>
-        <div class="source-meta-line">
-          <span data-i18n="src2P1">2026 年底中位数估算</span>
-          <span class="sm-dot" aria-hidden="true">·</span>
-          <span data-i18n="src2P2">等效 NVIDIA B300（万张）</span>
-          <span class="sm-dot" aria-hidden="true">·</span>
-          <span data-i18n="src2P3">含训练 / 推理 / 云综合算力</span>
-        </div>
+        <p class="source-desc" data-i18n="src2Desc">2026 年底等效 NVIDIA B300 中位数估算（含训练、推理与云服务总算力）</p>
       </a>
     </div>
 
-    <div class="scope-strip" data-i18n="scopeStrip">收录边界：主榜统计 AA v5.0.2 已收录的 10 家主流厂商；字节约 35 万卡列于数据表并可在沙盒试算；Meta 无公开 API，不参与帕累托前沿连线。</div>
+    <div class="scope-strip" data-i18n="scopeStrip">说明：主榜统计 AA v5.0.2 已收录的 10 家主流厂商；字节约 35 万卡列于总榜并可在沙盒推演；Meta 无公开 API，不参与帕累托前沿连线。</div>
   </section>
 
   <footer class="site-footer">
@@ -766,7 +617,7 @@
 <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=22"></script>
-<script src="app.js?v=20"></script>
+<script src="data.js?v=23"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

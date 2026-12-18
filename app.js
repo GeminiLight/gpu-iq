@@ -814,13 +814,12 @@
       }
     }
 
-    /* Subtle bottom footnote */
+    /* Quiet bottom footnote (only show when Meta checkered bar is visible) */
     var metaShown = sorted.some(function (m) { return m.id === 'meta'; });
+    var fnRow = $('#barFootnoteRow');
+    if (fnRow) fnRow.hidden = !metaShown;
     var fnMeta = $('#footnoteMeta');
     if (fnMeta) fnMeta.style.display = metaShown ? '' : 'none';
-
-    var hint = $('#barUnitHint');
-    if (hint) hint.textContent = t(metric === 'ratio' ? 'legendHintRatio' : metric === 'aa' ? 'legendHintAa' : 'legendHintCompute');
   }
 
   function renderBar(all, opts) {
@@ -1249,7 +1248,9 @@
     });
 
     var countEl = $('#tableCountShown');
-    if (countEl) countEl.textContent = t('tableCountShown', { shown: filtered.length, total: all.length });
+    if (countEl) countEl.textContent = filtered.length === all.length
+      ? String(all.length)
+      : filtered.length + ' / ' + all.length;
 
     var clearBtn = $('#tableSearchClear');
     if (clearBtn) clearBtn.hidden = !state.search;
@@ -1519,6 +1520,8 @@
 
     var parts = sandboxSummaryParts(all);
     var hasAny = parts.length > 0;
+    var simTop = $('#simTop');
+    if (simTop) simTop.hidden = !hasAny;
     var resetBtn = $('#simReset');
     if (resetBtn) resetBtn.disabled = !hasAny;
     var jumpBtn = $('#simJumpBtn');
