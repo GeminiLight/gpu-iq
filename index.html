@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>大模型智卡比指数榜 · GPU-IQ Index — Score per 10k B300e</title>
+<meta name="description" content="大模型智卡比指数榜（GPU-IQ Index）：厂商最强模型 Artificial Analysis Intelligence Index v5.0.2 评分除以可用等效 B300 卡数（万张）。数据截至 2026-12-16。" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="canonical" href="https://gpuiq.tianfu.wang/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%2309090B'/%3E%3Cpath d='M3.5 3.5H11L3.5 11V3.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M3.5 14L14 3.5H16.5V6L6 16.5H3.5V14Z' fill='%23FFFFFF'/%3E%3Cpath d='M16.5 9V16.5H9L16.5 9Z' fill='%23FFFFFF' opacity='.3'/%3E%3C/svg%3E" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://gpuiq.tianfu.wang/" />
+<meta property="og:title" content="大模型智卡比指数榜 · GPU-IQ Index — Score per 10k B300e" />
+<meta property="og:description" content="大模型智卡比指数榜（GPU-IQ Index）：厂商最强模型 Artificial Analysis Intelligence Index v5.0.2 评分除以可用等效 B300 卡数（万张）。数据截至 2026-12-16。" />
+<meta property="og:image" content="https://gpuiq.tianfu.wang/og-card.png" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="大模型智卡比指数榜 · GPU-IQ Index：Score per 10k B300e" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="智卡比指数 · GPU-IQ Index" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="大模型智卡比指数榜 · GPU-IQ Index — Score per 10k B300e" />
+<meta name="twitter:description" content="大模型智卡比指数榜（GPU-IQ Index）：厂商最强模型 Artificial Analysis Intelligence Index v5.0.2 评分除以可用等效 B300 卡数（万张）。数据截至 2026-12-16。" />
+<meta name="twitter:image" content="https://gpuiq.tianfu.wang/og-card.png" />
+<meta name="twitter:image:alt" content="大模型智卡比指数榜 · GPU-IQ Index：Score per 10k B300e" />
+
+<link rel="stylesheet" href="styles.css?v=22" />
+</head>
+<body>
+
+<!-- Swiss Editorial Sticky Header -->
+<header class="site-header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="智卡比指数 GPU-IQ Index">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="prism-peak" d="M2 2H11.8L2 11.8V2Z" fill="currentColor"/>
+          <path class="prism-beam" d="M2 15.4L15.4 2H18V4.6L4.6 18H2V15.4Z" fill="currentColor"/>
+          <path class="prism-base" d="M18 8.2V18H8.2L18 8.2Z" fill="currentColor" opacity=".24"/>
+        </svg>
+      </span>
+      <span class="brand-copy" data-i18n-html="brandHtml">
+        <span class="brand-name">智卡比指数</span>
+        <span class="brand-tag">GPU-IQ</span>
+      </span>
+    </a>
+
+    <div class="nav-center" role="navigation">
+      <a href="#ranking" class="active" data-i18n="navRanking">排行图</a>
+      <a href="#table" data-i18n="navTable">排行榜</a>
+      <a href="#scatter" data-i18n="navScatter">前沿散点</a>
+      <a href="#simulator" data-i18n="navSimulator">沙盒</a>
+      <a href="#methodology" data-i18n="navMethodology">口径说明</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-menu-wrap" id="langMenuWrap">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" data-i18n-aria="langAria" aria-label="选择语言">
+          <svg class="lang-globe" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+            <ellipse cx="8" cy="8" rx="2.75" ry="6" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M2.4 6h11.2M2.4 10h11.2" stroke="currentColor" stroke-width="1.15"/>
+          </svg>
+          <span class="lang-current" id="langCurrent">中文</span>
+          <svg class="lang-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3.25 4.75L6 7.5l2.75-2.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" hidden>
+          <button type="button" class="lang-item active" role="menuitemradio" aria-checked="true" data-lang="zh">
+            <span class="lang-item-main">简体中文</span>
+            <span class="lang-item-code">ZH</span>
+            <svg class="lang-item-check" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.8 7.3l2.8 2.8 5.6-5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="lang-item" role="menuitemradio" aria-checked="false" data-lang="en">
+            <span class="lang-item-main">English</span>
+            <span class="lang-item-code">EN</span>
+            <svg class="lang-item-check" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.8 7.3l2.8 2.8 5.6-5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="lang-menu-foot" id="langMenuFoot">
+            <span class="lang-auto-note" id="langAutoNote" data-i18n="langAutoNote">已按浏览器语言自动适配</span>
+            <button type="button" class="lang-auto-btn" id="langAutoBtn" hidden data-i18n="langResetAuto">恢复跟随浏览器语言</button>
+          </div>
+        </div>
+      </div>
+      <button class="share-btn" id="shareBtn" type="button" data-i18n-aria="shareAria" aria-label="复制分享文案与链接">
+        <svg class="share-ico-link" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M9.75 3.25h3v3M12.5 3.5L7.25 8.75M6.5 4.25H4.25a1.5 1.5 0 00-1.5 1.5v6a1.5 1.5 0 001.5 1.5h6a1.5 1.5 0 001.5-1.5V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="share-ico-ok" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.2 8.4l3.1 3.1 6.5-6.6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="share-label" data-i18n="share">分享</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- Clean Editorial Masthead -->
+  <section class="hero-band">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="kicker-live"><span class="pill-dot" aria-hidden="true"></span><span data-i18n="pillAa">AA v5.0.2 · 2026-12-16</span></span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span class="kicker-src" data-i18n="pillCts">CTS B300e Compute</span>
+          <span class="kicker-slogan" data-i18n="pillSlogan">Make 国模 Great Again</span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">大模型智卡比指数榜</h1>
+        <p class="hero-formula" data-i18n="heroFormula">厂商最强模型 AA Intelligence Index v5.0.2 评分 ÷ 可用等效 NVIDIA B300 卡数（万张）</p>
+      </div>
+
+      <div class="hero-stats" aria-label="Key metrics">
+        <div class="hstat">
+          <div class="hstat-val-row">
+            <span class="hstat-val" id="heroTopRatio">14.24</span>
+            <span class="hstat-unit" data-i18n="heroUnitRatio">分/万卡</span>
+          </div>
+          <div class="hstat-label">
+            <img class="hstat-logo kimi-clip" id="heroTopLogo" src="logos/kimi.jpg" alt="" />
+            <span id="heroTopLab">榜首 · Kimi K3.1 Pro</span>
+          </div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-val-row">
+            <span class="hstat-val" id="heroSpread">40×</span>
+          </div>
+          <div class="hstat-label" data-i18n="heroStatSpreadLabel">榜首 vs 180 万卡</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-val-row">
+            <span class="hstat-val" id="heroRankedCount">10</span>
+          </div>
+          <div class="hstat-label" data-i18n="heroStatCountLabel">已上榜主流厂商</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1 — AA-Native Vertical Ranking Chart -->
+  <section class="panel" id="ranking" aria-labelledby="rankingTitle">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <h2 class="panel-title" id="rankingTitle" data-i18n="rankTitle">智卡比指数排行</h2>
+      </div>
+      <div class="panel-meta">
+        <span class="meta-main" data-i18n="rankMetaRight">AA v5.0.2 × CTS Compute</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-sub" data-i18n="rankMetaSub">2026-12-16 实测</span>
+      </div>
+    </div>
+
+    <div class="chart-controls">
+      <div class="metric-tabs" role="group" aria-label="Metric selector">
+        <button type="button" class="active" data-metric="ratio" aria-pressed="true" data-i18n="metricRatio">智卡比（分/万卡）</button>
+        <button type="button" data-metric="aa" aria-pressed="false" data-i18n="metricAa">AA 综合评分</button>
+        <button type="button" data-metric="compute" aria-pressed="false" data-i18n="metricCompute">等效 B300 卡数</button>
+      </div>
+
+      <div class="control-filters">
+        <div class="filter-rail" role="group" aria-label="Region filter">
+          <button type="button" class="filter-pill active" data-region="all" aria-pressed="true" data-i18n="filterAll">全部</button>
+          <button type="button" class="filter-pill" data-region="cn" aria-pressed="false" data-i18n="filterCn">中国</button>
+          <button type="button" class="filter-pill" data-region="us" aria-pressed="false" data-i18n="filterUs">美国</button>
+        </div>
+        <button type="button" class="open-toggle" id="openWeightsToggle" aria-pressed="false">
+          <span class="ot-dot" aria-hidden="true"></span>
+          <span data-i18n="filterOpen">开源权重</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bar-sim-banner" id="barSimBanner" hidden>
+      <span class="swatch-sim" aria-hidden="true"></span>
+      <span id="barSimBannerText"></span>
+      <button type="button" class="banner-reset" id="barBannerReset" data-i18n="resetShort">恢复实测</button>
+    </div>
+
+    <div class="bar-scroll">
+      <div class="bar-plot" id="barPlot">
+        <div class="plot-stage" id="barStage">
+          <div class="bars-row" id="barsRow"></div>
+        </div>
+        <div class="logos-row" id="logosRow"></div>
+        <div class="labels-row" id="labelsRow"></div>
+      </div>
+    </div>
+    <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
+
+    <div class="panel-foot bar-footnote">
+      <span id="barUnitHint">单位：分 / 万张等效 B300 · 越高代表单位算力模型产出越高</span>
+      <span class="fn-meta" id="footnoteMeta"><span class="swatch-checkered-blue" aria-hidden="true"></span><span data-i18n="footnoteMeta">棋盘纹代表暂无公开 API</span></span>
+    </div>
+  </section>
+
+  <!-- Section 2 — Authentic Artificial Analysis Models Leaderboard -->
+  <section class="panel panel-leaderboard" id="table" aria-labelledby="tableTitle">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <h2 class="panel-title" id="tableTitle" data-i18n="tableTitle">模型总榜</h2>
+        <p class="panel-sub" data-i18n="tableSubtitle">点击列标题排序 · 点击任意行展开完整拆解或载入沙盒推演</p>
+      </div>
+      <div class="panel-meta">
+        <span class="meta-main" id="tableMetaRight">11 家厂商</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-sub" data-i18n="tableMetaSub">2026-12-16 实测</span>
+      </div>
+    </div>
+
+    <!-- AA-Native Filter & Search Toolbar -->
+    <div class="lb-toolbar">
+      <div class="lb-search-wrap">
+        <svg class="lb-search-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.8 10.8L13.8 13.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input class="lb-search" id="tableSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索厂商或模型..." data-i18n-placeholder="tableSearchPlaceholder" />
+        <button class="lb-search-clear" id="tableSearchClear" type="button" hidden aria-label="Clear">×</button>
+      </div>
+
+      <div class="lb-toolbar-right">
+        <div class="filter-rail" role="group" aria-label="Leaderboard region filter">
+          <button type="button" class="filter-pill active" data-region="all" aria-pressed="true" data-i18n="filterAll">全部</button>
+          <button type="button" class="filter-pill" data-region="cn" aria-pressed="false" data-i18n="filterCn">中国</button>
+          <button type="button" class="filter-pill" data-region="us" aria-pressed="false" data-i18n="filterUs">美国</button>
+        </div>
+        <button type="button" class="open-toggle" data-open-toggle="true" aria-pressed="false">
+          <span class="ot-dot" aria-hidden="true"></span>
+          <span data-i18n="filterOpen">开源权重</span>
+        </button>
+        <span class="lb-count" id="tableCountShown">显示 11 / 11 家厂商</span>
+      </div>
+    </div>
+
+    <div class="table-frame">
+      <div class="table-scroll">
+        <table class="leaderboard" aria-label="GPU-IQ Index leaderboard">
+          <thead>
+            <tr class="tr-groups">
+              <th scope="colgroup" class="th-sticky th-grp th-grp-model" data-i18n="grpModel">厂商与模型</th>
+              <th scope="colgroup" class="th-grp th-grp-eff" data-i18n="grpEfficiency">算力效率</th>
+              <th scope="colgroup" class="th-grp" data-i18n="grpIntelligence">综合能力</th>
+              <th scope="colgroup" class="th-grp" data-i18n="grpCompute">算力规模</th>
+              <th scope="colgroup" class="th-grp" data-i18n="grpPrice">接口价格</th>
+              <th scope="col" class="th-grp th-grp-end" aria-label="Details"></th>
+            </tr>
+            <tr class="tr-cols">
+              <th scope="col" class="th-sticky th-col-model" data-col="lab">
+                <div class="th-model-split">
+                  <button class="th-btn th-rank-sort" type="button" data-sort="rank"><span data-i18n="colRank">#</span><span class="sort-arrow" aria-hidden="true">↑</span></button>
+                  <button class="th-btn th-lab-sort" type="button" data-sort="lab"><span data-i18n="colLab">模型</span><span class="sort-arrow" aria-hidden="true">↕</span></button>
+                </div>
+              </th>
+              <th scope="col" class="num-col th-col-ratio" data-col="ratio">
+                <button class="th-btn" type="button" data-sort="ratio">
+                  <span class="th-stack"><span class="th-main" data-i18n="colRatio">智卡比</span><span class="th-unit" data-i18n="colRatioSub">分 / 万卡</span></span>
+                  <span class="sort-arrow" aria-hidden="true">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="num-col" data-col="aa">
+                <button class="th-btn" type="button" data-sort="aa">
+                  <span class="th-stack"><span class="th-main" data-i18n="colAa">AA 指数</span><span class="th-unit" data-i18n="colAaSub">显示 · 精确</span></span>
+                  <span class="sort-arrow" aria-hidden="true">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="num-col" data-col="compute">
+                <button class="th-btn" type="button" data-sort="compute">
+                  <span class="th-stack"><span class="th-main" data-i18n="colCards">等效 B300</span><span class="th-unit" data-i18n="colCardsSub">可用卡数</span></span>
+                  <span class="sort-arrow" aria-hidden="true">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="num-col" data-col="cost">
+                <button class="th-btn" type="button" data-sort="cost">
+                  <span class="th-stack"><span class="th-main" data-i18n="colCost">API 成本</span><span class="th-unit" data-i18n="colCostSub">美元 / 任务</span></span>
+                  <span class="sort-arrow" aria-hidden="true">↕</span>
+                </button>
+              </th>
+              <th scope="col" class="th-col-end" aria-label="Expand"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
+
+    <div class="panel-foot" data-i18n="tableFootnote">智卡比 = AA v5.0.2 显示分 ÷ 等效 B300 卡数（万张），保留两位小数；比值并列同排名。</div>
+  </section>
+
+  <!-- Section 3 — Frontier Scatter Plot -->
+  <section class="panel" id="scatter" aria-labelledby="scatterTitle">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <h2 class="panel-title" id="scatterTitle" data-i18n="scatterTitle">前沿散点：能力分 vs 等效算力</h2>
+      </div>
+      <div class="panel-meta">
+        <span class="meta-main" data-i18n="scatterMetaRight">AA v5.0.2 × CTS Compute</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-sub" data-i18n="scatterMetaSub">2026-12-16 实测</span>
+      </div>
+    </div>
+
+    <div class="scatter-legend-top">
+      <span class="lg-item"><span class="swatch-mint" aria-hidden="true"></span><span data-i18n="legendMint">高智卡比优势区（Most attractive quadrant）</span></span>
+      <span class="lg-item"><span class="swatch-pareto" aria-hidden="true"></span><span data-i18n="legendPareto">帕累托前沿（公开 API 模型）</span></span>
+    </div>
+    <div class="legend-creators" id="scatterCreators"></div>
+
+    <div class="scatter-scroll">
+      <div class="plot-shell" id="scatterShell">
+        <svg class="scatter-svg" id="scatterSvg" viewBox="0 0 1172 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Intelligence Index vs equivalent B300 compute scatter plot"></svg>
+        <div class="label-layer" id="scatterLabels"></div>
+      </div>
+    </div>
+    <div class="scroll-hint" data-i18n="scrollHint">← 左右滑动查看完整图表 →</div>
+
+    <div class="panel-foot" data-i18n="scatterFootnote">横轴为等效 B300 卡数对数刻度，括号内为智卡比（分/万卡）；帕累托前沿由公开 API 模型动态计算，沙盒改分会实时重算。</div>
+  </section>
+
+  <!-- Section 4 — Cohesive Swiss Light-Mode "What If" Sandbox -->
+  <section class="panel" id="simulator" aria-labelledby="simTitle">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <h2 class="panel-title" id="simTitle" data-i18n="simTitle">「假设上榜」沙盒</h2>
+        <p class="panel-sub" data-i18n="simSubtitle">一键推演热门假设，或亲手捏一家实验室，实时看它挤进榜单第几名</p>
+      </div>
+      <div class="panel-meta">
+        <span class="meta-main" data-i18n="simMetaRight">Interactive Studio</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-sub" data-i18n="simMetaSub">仅在当前浏览器生效</span>
+      </div>
+    </div>
+
+    <div class="sim-top">
+      <div class="sim-status" id="simStatus" role="status" aria-live="polite">当前显示真实数据（2026-12-16 实测）</div>
+      <div class="sim-top-actions">
+        <a class="jump-btn" id="simJumpBtn" href="#ranking" hidden>
+          <span data-i18n="jumpToChart">查看主榜变化</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+        <button class="ghost-btn" id="simReset" type="button" disabled>
+          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6a3.8 3.8 0 106.6-2.7M9.2 1.2v2.4H6.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="reset">重置真实数据</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean 3-Column Scenario Strip -->
+    <div class="preset-grid">
+      <button class="preset-btn" type="button" data-preset="p1" aria-pressed="false">
+        <div class="preset-top">
+          <img class="preset-logo" src="logos/bytedance.svg" alt="" />
+          <span class="preset-outcome" data-i18n="preset1Outcome">1.37 · 排第 7</span>
+        </div>
+        <span class="preset-text" data-i18n="preset1">字节 Seed 拿 48 分（35 万卡）</span>
+      </button>
+      <button class="preset-btn" type="button" data-preset="p2" aria-pressed="false">
+        <div class="preset-top">
+          <img class="preset-logo" src="logos/deepseek.svg" alt="" />
+          <span class="preset-outcome is-up" data-i18n="preset2Outcome">14.86 · 登顶 #1</span>
+        </div>
+        <span class="preset-text" data-i18n="preset2">DeepSeek V4.1 Pro 冲 52 分（3.5 万卡）</span>
+      </button>
+      <button class="preset-btn" type="button" data-preset="p3" aria-pressed="false">
+        <div class="preset-top">
+          <img class="preset-logo" src="logos/deepseek.svg" alt="" />
+          <span class="preset-outcome is-down" data-i18n="preset3Outcome">0.36 · 并列 #9</span>
+        </div>
+        <span class="preset-text" data-i18n="preset3">给 DeepSeek 发 180 万卡拿 65 分</span>
+      </button>
+    </div>
+
+    <!-- Cohesive Light Swiss 2-Column Split Studio -->
+    <div class="sim-workspace">
+      <div class="sim-form">
+        <div class="sim-form-head">
+          <h3 class="sim-form-title" data-i18n="customLabTitle">自定义实验室</h3>
+          <div class="color-swatches" role="radiogroup" aria-label="Accent color">
+            <button type="button" class="cswatch active" data-color="#2563EB" style="--sw:#2563EB" aria-checked="true" title="Cobalt"></button>
+            <button type="button" class="cswatch" data-color="#7C3AED" style="--sw:#7C3AED" aria-checked="false" title="Violet"></button>
+            <button type="button" class="cswatch" data-color="#059669" style="--sw:#059669" aria-checked="false" title="Emerald"></button>
+            <button type="button" class="cswatch" data-color="#D97706" style="--sw:#D97706" aria-checked="false" title="Amber"></button>
+            <button type="button" class="cswatch" data-color="#E11D48" style="--sw:#E11D48" aria-checked="false" title="Rose"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="simName" data-i18n="fieldName">厂商 / 模型名称</label>
+          <input class="text-input" id="simName" type="text" maxlength="28" autocomplete="off" spellcheck="false" placeholder="例如：幻方 N5 Pro" data-i18n-placeholder="namePlaceholder" />
+        </div>
+
+        <div class="field field-slider">
+          <div class="field-row">
+            <label class="field-label" for="simAa" data-i18n="fieldAa">AA 评分</label>
+            <div class="stepper-val">
+              <button type="button" class="step-btn" data-step-target="simAa" data-step-delta="-1" aria-label="-1">−</button>
+              <output class="field-value" id="simAaOut" for="simAa">50 分</output>
+              <button type="button" class="step-btn" data-step-target="simAa" data-step-delta="1" aria-label="+1">+</button>
+            </div>
+          </div>
+          <input class="range" id="simAa" type="range" min="25" max="75" step="1" value="50" />
+          <div class="quick-chips" role="group" aria-label="AA score anchors">
+            <button type="button" class="qchip" data-set-aa="41" data-i18n="qAa41">41 · DeepSeek</button>
+            <button type="button" class="qchip" data-set-aa="47" data-i18n="qAa47">47 · Kimi</button>
+            <button type="button" class="qchip" data-set-aa="55" data-i18n="qAa55">55 · 突破线</button>
+            <button type="button" class="qchip" data-set-aa="65" data-i18n="qAa65">65 · Claude</button>
+          </div>
+        </div>
+
+        <div class="field field-slider">
+          <div class="field-row">
+            <label class="field-label" for="simGpu" data-i18n="fieldCompute">等效 B300 卡数</label>
+            <div class="stepper-val">
+              <button type="button" class="step-btn" data-step-target="simGpu" data-step-delta="-1" aria-label="-1">−</button>
+              <output class="field-value" id="simGpuOut" for="simGpu">10 万张</output>
+              <button type="button" class="step-btn" data-step-target="simGpu" data-step-delta="1" aria-label="+1">+</button>
+            </div>
+          </div>
+          <input class="range" id="simGpu" type="range" min="1" max="250" step="0.5" value="10" />
+          <div class="quick-chips" role="group" aria-label="GPU fleet anchors">
+            <button type="button" class="qchip" data-set-gpu="3.5" data-i18n="qGpu3">3.5万 · DeepSeek</button>
+            <button type="button" class="qchip" data-set-gpu="11" data-i18n="qGpu11">11万 · Qwen</button>
+            <button type="button" class="qchip" data-set-gpu="35" data-i18n="qGpu35">35万 · 字节</button>
+            <button type="button" class="qchip" data-set-gpu="110" data-i18n="qGpu110">110万 · Meta</button>
+            <button type="button" class="qchip" data-set-gpu="180" data-i18n="qGpu180">180万 · OpenAI</button>
+          </div>
+        </div>
+
+        <div class="sim-form-actions">
+          <button class="primary-btn" id="simAdd" type="button">
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-i18n="addBtn">加入主榜与散点对比</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Swiss Light Architectural Telemetry Panel -->
+      <div class="sim-stage" id="simStage" aria-live="polite" style="--accent:#2563EB">
+        <div class="stage-head">
+          <span class="stage-live"><i aria-hidden="true"></i><span data-i18n="previewLabel">实时推演</span></span>
+          <span class="stage-rank-pill" id="simPreviewRank">预计 #5 / 11</span>
+        </div>
+
+        <div class="stage-hero">
+          <div class="stage-num-row">
+            <span class="stage-number" id="simPreviewRatio">5.00</span>
+            <span class="stage-unit" id="simPreviewUnit">分/万卡</span>
+          </div>
+          <span class="stage-vs-pill" id="simPreviewVs">相当于榜首 0.35×</span>
+        </div>
+
+        <div class="stage-tier" id="simTierNote">位于中国大厂效率区间</div>
+
+        <div class="stage-ladder">
+          <div class="ladder-head" data-i18n="neighborsTitle">实时排位梯队</div>
+          <div class="ladder-list" id="simNeighbors"></div>
+        </div>
+
+        <div class="stage-foot">
+          <span class="stage-formula" id="simPreviewFormula">50 分 ÷ 10 万张 = 5.00 分/万卡</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-list-wrap" id="simListWrap" hidden>
+      <div class="sim-list-head"><span data-i18n="simListTitle">已加入主榜的假设厂商</span></div>
+      <div class="sim-list" id="simList"></div>
+    </div>
+  </section>
+
+  <!-- Section 5 — Clean Editorial Methodology & Sources -->
+  <section class="panel" id="methodology" aria-labelledby="methodTitle">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <h2 class="panel-title" id="methodTitle" data-i18n="methodTitle">口径说明与数据来源</h2>
+        <p class="panel-sub" data-i18n="methodSubtitle">一图看懂计算逻辑、40 倍差距来源与两大数据出处</p>
+      </div>
+      <div class="panel-meta">
+        <span class="meta-main" data-i18n="methodMetaRight">Methodology &amp; Sources</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-sub" data-i18n="methodMetaSub">更新于 2026-12-16</span>
+      </div>
+    </div>
+
+    <!-- Formula + Clean Split Anatomy (Zero nested card soup, zero label overlap) -->
+    <div class="method-anatomy">
+      <div class="anatomy-eq-bar">
+        <div class="formula-eq">
+          <span class="eq-lhs" data-i18n="eqLhs">智卡比指数</span>
+          <span class="eq-op">=</span>
+          <span class="eq-term" data-i18n="eqNum">AA v5.0.2 能力分</span>
+          <span class="eq-op">÷</span>
+          <span class="eq-term" data-i18n="eqDen">可用等效 B300（万张）</span>
+        </div>
+        <span class="anatomy-callout" data-i18n="anatomyGap">同一把尺子下，榜首与 180 万卡巨头相差约 40×</span>
+      </div>
+
+      <div class="anatomy-compare">
+        <div class="anat-col" style="--lab:#047AFE">
+          <div class="anat-head">
+            <img class="anat-logo kimi-clip" src="logos/kimi.jpg" alt="Kimi" />
+            <div class="anat-title-wrap">
+              <div class="anat-name">Kimi K3.1 Pro</div>
+              <div class="anat-role" data-i18n="anatKimiRole">智卡比 #1 · 小集群高产出</div>
+            </div>
+            <div class="anat-result">14.24</div>
+          </div>
+          <div class="anat-bars">
+            <div class="anat-row">
+              <span class="anat-k" data-i18n="anatScore">AA 能力分</span>
+              <span class="anat-track"><i style="width:72%;background:#18181B"></i></span>
+              <span class="anat-v">47</span>
+            </div>
+            <div class="anat-row">
+              <span class="anat-k" data-i18n="anatGpu">等效 B300</span>
+              <span class="anat-track"><i style="width:2.5%;background:#A1A1AA"></i></span>
+              <span class="anat-v" data-i18n="anatKimiGpu">3.3 万</span>
+            </div>
+            <div class="anat-row is-emph">
+              <span class="anat-k" data-i18n="anatRatio">每万卡产出</span>
+              <span class="anat-track"><i style="width:100%;background:#047AFE"></i></span>
+              <span class="anat-v" style="color:#047AFE">14.24</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="anat-col" style="--lab:#CC785C">
+          <div class="anat-head">
+            <img class="anat-logo" src="logos/anthropic.svg" alt="Anthropic" />
+            <div class="anat-title-wrap">
+              <div class="anat-name">Claude Fable 5.2</div>
+              <div class="anat-role" data-i18n="anatAnthRole">AA 原榜 #1 · 54.5× 算力规模</div>
+            </div>
+            <div class="anat-result">0.36</div>
+          </div>
+          <div class="anat-bars">
+            <div class="anat-row">
+              <span class="anat-k" data-i18n="anatScore">AA 能力分</span>
+              <span class="anat-track"><i style="width:100%;background:#18181B"></i></span>
+              <span class="anat-v">65</span>
+            </div>
+            <div class="anat-row">
+              <span class="anat-k" data-i18n="anatGpu">等效 B300</span>
+              <span class="anat-track"><i style="width:100%;background:#A1A1AA"></i></span>
+              <span class="anat-v" data-i18n="anatAnthGpu">180 万</span>
+            </div>
+            <div class="anat-row is-emph">
+              <span class="anat-k" data-i18n="anatRatio">每万卡产出</span>
+              <span class="anat-track"><i style="width:3%;background:#CC785C"></i></span>
+              <span class="anat-v" style="color:#CC785C">0.36</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Crisp Publication-Grade Real-Data Diagrams -->
+    <div class="visual-explainers">
+      <div class="vex-item">
+        <div class="vex-svg-box" aria-hidden="true">
+          <svg viewBox="0 0 460 184" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="marginalFill" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#047AFE" stop-opacity=".06"/>
+                <stop offset="100%" stop-color="#CC785C" stop-opacity=".13"/>
+              </linearGradient>
+            </defs>
+            <!-- Subtle horizontal reference grid (AA 30 / 50 / 70) -->
+            <line x1="48" y1="24" x2="412" y2="24" stroke="#F1F2F4" stroke-width="1"/>
+            <line x1="48" y1="82" x2="412" y2="82" stroke="#F1F2F4" stroke-width="1" stroke-dasharray="2.5 3"/>
+            <line x1="48" y1="140" x2="412" y2="140" stroke="#E4E4E7" stroke-width="1"/>
+            <!-- Y-axis ticks -->
+            <text x="40" y="27.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">70</text>
+            <text x="40" y="85.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">50</text>
+            <text x="40" y="143.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">30</text>
+            <text x="40" y="13" fill="#71717A" font-size="9" font-weight="600" text-anchor="end">AA</text>
+
+            <!-- Marginal-cost shaded wedge above 47 pts baseline -->
+            <path d="M56.6,90.7 L59.0,86.7 L63.0,81.9 L70.0,76.2 L80.0,70.9 L94.0,65.9 L114.0,61.0 L140.0,56.6 L180.0,51.8 L230.0,47.5 L280.0,44.3 L330.0,41.8 L370.0,40.0 L410.0,38.5 L410.0,90.7 L56.6,90.7 Z" fill="url(#marginalFill)"/>
+
+            <!-- Horizontal dashed 47-pt baseline & vertical drop guides -->
+            <line x1="56.6" y1="90.7" x2="410.0" y2="90.7" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="56.6" y1="95" x2="56.6" y2="140" stroke="#047AFE" stroke-width="1" stroke-dasharray="2 2.5" opacity=".45"/>
+            <line x1="410.0" y1="43" x2="410.0" y2="140" stroke="#CC785C" stroke-width="1" stroke-dasharray="2 2.5" opacity=".45"/>
+
+            <!-- Exact log scaling envelope passing through Kimi (3.3w, 47) & Claude (180w, 65) -->
+            <path d="M53.0,101.0 L54.0,97.2 L55.2,93.8 L56.6,90.7 L59.0,86.7 L63.0,81.9 L70.0,76.2 L80.0,70.9 L94.0,65.9 L114.0,61.0 L140.0,56.6 L180.0,51.8 L230.0,47.5 L280.0,44.3 L330.0,41.8 L370.0,40.0 L410.0,38.5" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Right architectural height bracket (+18) -->
+            <path d="M416,38.5 H421 V90.7 H416" fill="none" stroke="#CC785C" stroke-width="1.15"/>
+            <text x="425" y="68" fill="#B45338" font-size="10" font-weight="700">+18</text>
+
+            <!-- Horizontal span dimension callout (54.5x compute -> +18 pts) -->
+            <line x1="60" y1="115" x2="406" y2="115" stroke="#A1A1AA" stroke-width="1"/>
+            <line x1="60" y1="111.5" x2="60" y2="118.5" stroke="#A1A1AA" stroke-width="1"/>
+            <line x1="406" y1="111.5" x2="406" y2="118.5" stroke="#A1A1AA" stroke-width="1"/>
+            <rect x="163" y="105" width="140" height="20" rx="5" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+            <text x="233" y="118.5" fill="#18181B" font-size="10" font-weight="600" text-anchor="middle" data-i18n="svgCurveTag">54.5× 算力 → +18 分</text>
+
+            <!-- Real data points seated directly on exact coordinates -->
+            <circle cx="330.0" cy="47.2" r="3.4" fill="#34A853" stroke="#FFFFFF" stroke-width="1.3" opacity=".85"/>
+            <circle cx="56.6" cy="90.7" r="4.4" fill="#047AFE" stroke="#FFFFFF" stroke-width="1.6"/>
+            <circle cx="410.0" cy="38.5" r="4.4" fill="#CC785C" stroke="#FFFFFF" stroke-width="1.6"/>
+
+            <!-- Crisp pole annotations -->
+            <text x="56.6" y="54" fill="#047AFE" font-size="10.5" font-weight="600" data-i18n="svgCurveKimi">Kimi · 47</text>
+            <line x1="56.6" y1="58" x2="56.6" y2="84.5" stroke="#047AFE" stroke-width=".9" opacity=".45"/>
+            <text x="410" y="27" fill="#B45338" font-size="10.5" font-weight="600" text-anchor="end" data-i18n="svgCurveClaude">Claude · 65</text>
+
+            <!-- Linear X-axis ticks -->
+            <g stroke="#D4D4D8" stroke-width="1">
+              <line x1="56.6" y1="140" x2="56.6" y2="144"/>
+              <line x1="150" y1="140" x2="150" y2="144"/>
+              <line x1="250" y1="140" x2="250" y2="144"/>
+              <line x1="410" y1="140" x2="410" y2="144"/>
+            </g>
+            <text x="56.6" y="156" fill="#047AFE" font-size="9.5" font-weight="600" text-anchor="middle" data-i18n="svgCurveT1">3.3万</text>
+            <text x="150" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgCurveT2">50万</text>
+            <text x="250" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgCurveT3">100万</text>
+            <text x="410" y="156" fill="#B45338" font-size="9.5" font-weight="600" text-anchor="middle" data-i18n="svgCurveT4">180万</text>
+            <text x="412" y="175" fill="#71717A" font-size="9.5" text-anchor="end" data-i18n="svgCurveX">等效 B300 算力（线性）</text>
+          </svg>
+        </div>
+        <div class="vex-copy">
+          <h3 class="vex-title" data-i18n="g1Title">高分段存在明显的边际递减</h3>
+          <p class="vex-desc" data-i18n="g1Desc">能力从 50 冲到 65 往往要投入数倍算力与后训练成本，且 CTS 统计的是全公司含推理与云服务的总算力，因此智卡比低不等于不划算。</p>
+        </div>
+      </div>
+
+      <div class="vex-item">
+        <div class="vex-svg-box" aria-hidden="true">
+          <svg viewBox="0 0 460 184" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="effWash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#16A34A" stop-opacity=".10"/>
+                <stop offset="100%" stop-color="#16A34A" stop-opacity=".02"/>
+              </linearGradient>
+              <linearGradient id="ceilWash" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F172A" stop-opacity=".06"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity=".01"/>
+              </linearGradient>
+            </defs>
+            <!-- Borderless atmospheric regime washes -->
+            <rect x="48" y="24" width="176.4" height="92" fill="url(#effWash)"/>
+            <rect x="224.4" y="24" width="199.6" height="68" fill="url(#ceilWash)"/>
+
+            <!-- Subtle reference grid (AA 30 / 50 / 70) + vertical 200k divider -->
+            <line x1="48" y1="24" x2="424" y2="24" stroke="#F1F2F4" stroke-width="1"/>
+            <line x1="48" y1="82" x2="424" y2="82" stroke="#F1F2F4" stroke-width="1" stroke-dasharray="2.5 3"/>
+            <line x1="48" y1="140" x2="424" y2="140" stroke="#E4E4E7" stroke-width="1"/>
+            <line x1="224.4" y1="24" x2="224.4" y2="140" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Y-axis ticks -->
+            <text x="40" y="27.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">70</text>
+            <text x="40" y="85.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">50</text>
+            <text x="40" y="143.5" fill="#A1A1AA" font-size="9.5" text-anchor="end">30</text>
+            <text x="40" y="13" fill="#71717A" font-size="9" font-weight="600" text-anchor="end">AA</text>
+
+            <!-- Editorial zone headers (clean typography, zero boxes) -->
+            <text x="58" y="42" fill="#15803D" font-size="11" font-weight="600" data-i18n="svgQuadLeft">高智卡比 · 以少胜多</text>
+            <text x="58" y="56" fill="#527962" font-size="9.5" data-i18n="svgQuadLeftSub">3–11 万卡达成 40+ 分</text>
+
+            <text x="236" y="111" fill="#18181B" font-size="11" font-weight="600" data-i18n="svgQuadRight">高上限 · 重算力冲顶</text>
+            <text x="236" y="125" fill="#71717A" font-size="9.5" data-i18n="svgQuadRightSub">百万卡级冲击 60+ 分</text>
+
+            <!-- Exact Pareto Frontier line through Kimi -> MiniMax -> Gemini -> Claude -->
+            <polyline points="82.0,90.7 93.2,90.7 378.2,47.2 398.0,38.5" fill="none" stroke="#18181B" stroke-width="1.35" stroke-dasharray="3 3"/>
+
+            <!-- Non-Pareto labs (quiet context dots at true log coordinates) -->
+            <circle cx="86.7" cy="108.1" r="3.1" fill="#2243E6" stroke="#FFFFFF" stroke-width="1.2" opacity=".7"/>
+            <circle cx="104.8" cy="105.2" r="3.1" fill="#1C7FF8" stroke="#FFFFFF" stroke-width="1.2" opacity=".7"/>
+            <circle cx="152.0" cy="125.5" r="3.1" fill="#5CB9FF" stroke="#FFFFFF" stroke-width="1.2" opacity=".7"/>
+            <circle cx="177.2" cy="102.3" r="3.1" fill="#FF7018" stroke="#FFFFFF" stroke-width="1.2" opacity=".7"/>
+            <circle cx="359.1" cy="82.0" r="3.1" fill="#0089F4" stroke="#FFFFFF" stroke-width="1.2" opacity=".68"/>
+            <circle cx="398.0" cy="44.8" r="3.1" fill="#1F1F1F" stroke="#FFFFFF" stroke-width="1.2" opacity=".82"/>
+
+            <!-- Pareto frontier anchor dots -->
+            <circle cx="82.0" cy="90.7" r="4.3" fill="#047AFE" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="93.2" cy="90.7" r="3.8" fill="#EB3568" stroke="#FFFFFF" stroke-width="1.4"/>
+            <circle cx="378.2" cy="47.2" r="3.8" fill="#34A853" stroke="#FFFFFF" stroke-width="1.4"/>
+            <circle cx="398.0" cy="38.5" r="4.3" fill="#CC785C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+            <!-- Two pole micro-labels -->
+            <text x="58" y="79" fill="#047AFE" font-size="9.5" font-weight="600">Kimi · 14.24</text>
+            <text x="387" y="34" fill="#B45338" font-size="9.5" font-weight="600" text-anchor="end">Claude · 0.36</text>
+
+            <!-- Log X-axis ticks -->
+            <g stroke="#D4D4D8" stroke-width="1">
+              <line x1="74.5" y1="140" x2="74.5" y2="144"/>
+              <line x1="169.6" y1="140" x2="169.6" y2="144"/>
+              <line x1="296.8" y1="140" x2="296.8" y2="144"/>
+              <line x1="398.0" y1="140" x2="398.0" y2="144"/>
+            </g>
+            <text x="74.5" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgQuadT1">3万</text>
+            <text x="169.6" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgQuadT2">10万</text>
+            <text x="296.8" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgQuadT3">50万</text>
+            <text x="398.0" y="156" fill="#A1A1AA" font-size="9.5" text-anchor="middle" data-i18n="svgQuadT4">180万</text>
+            <text x="424" y="175" fill="#71717A" font-size="9.5" text-anchor="end" data-i18n="svgQuadX">等效 B300 算力（对数）</text>
+          </svg>
+        </div>
+        <div class="vex-copy">
+          <h3 class="vex-title" data-i18n="g3Title">效率看左上角，绝对上限看右上角</h3>
+          <p class="vex-desc" data-i18n="g3Desc">单看 AA 分会忽略算力门槛，单看智卡比会低估绝对天花板。对照散点图把两个维度放在一起看，最接近各家真实身位。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Hairline Provenance Grid -->
+    <div class="source-grid">
+      <a class="source-card" href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">
+        <div class="source-head">
+          <div class="source-id">
+            <span class="source-step">01</span>
+            <span class="source-badge" data-i18n="src1Tag">分子 · 能力评分</span>
+          </div>
+          <span class="source-ext" aria-hidden="true">artificialanalysis.ai ↗</span>
+        </div>
+        <div class="source-name">Artificial Analysis Intelligence Index v5.0.2</div>
+        <div class="source-meta-line">
+          <span data-i18n="src1P1">2026-12-16 实测</span>
+          <span class="sm-dot" aria-hidden="true">·</span>
+          <span data-i18n="src1P2">主榜用整数显示分</span>
+          <span class="sm-dot" aria-hidden="true">·</span>
+          <span data-i18n="src1P3">悬浮含精确分与 API 成本</span>
+        </div>
+      </a>
+
+      <a class="source-card" href="https://techstatecraft.org/compute/" target="_blank" rel="noopener noreferrer">
+        <div class="source-head">
+          <div class="source-id">
+            <span class="source-step">02</span>
+            <span class="source-badge" data-i18n="src2Tag">分母 · 等效算力</span>
+          </div>
+          <span class="source-ext" aria-hidden="true">techstatecraft.org ↗</span>
+        </div>
+        <div class="source-name">CTS · A US-China Net Assessment in AI Compute</div>
+        <div class="source-meta-line">
+          <span data-i18n="src2P1">2026 年底中位数估算</span>
+          <span class="sm-dot" aria-hidden="true">·</span>
+          <span data-i18n="src2P2">等效 NVIDIA B300（万张）</span>
+          <span class="sm-dot" aria-hidden="true">·</span>
+          <span data-i18n="src2P3">含训练 / 推理 / 云综合算力</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="scope-strip" data-i18n="scopeStrip">收录边界：主榜统计 AA v5.0.2 已收录的 10 家主流厂商；字节约 35 万卡列于数据表并可在沙盒试算；Meta 无公开 API，不参与帕累托前沿连线。</div>
+  </section>
+
+  <footer class="site-footer">
+    <span data-i18n-html="footerHtml">由 GeminiLight（<a href="https://tianfu.wang" target="_blank" rel="noopener noreferrer">tianfu.wang</a>）创建 · 数据截至 2026-12-16</span>
+    <span class="footer-links">
+      <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>
+      <a href="https://techstatecraft.org/compute/" target="_blank" rel="noopener noreferrer">CTS Compute</a>
+    </span>
+  </footer>
+</main>
+
+<!-- Floating tooltip & toast -->
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js?v=22"></script>
+<script src="app.js?v=20"></script>
+</body>
+</html>
