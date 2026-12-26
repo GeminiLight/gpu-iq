@@ -3,12 +3,12 @@
 **大模型智卡比指数榜**（GPU-IQ Index · Score per 10k B300e）交互式榜单网站。
 
 - **在线地址**：https://gpuiq.tianfu.wang/
-- **核心公式**：`GPU-IQ = 厂商最强模型 AA Intelligence Index v5.0.2 显示分 ÷ 可用等效 NVIDIA B300 卡数（万张）`
+- **核心公式**：`GPU-IQ = 厂商最强模型 AA Intelligence Index v5.1.1 显示分 ÷ 可用等效 NVIDIA B300 卡数（万张）`
 - **技术架构**：零外部依赖纯静态站点（HTML / CSS / SVG / Vanilla JS），无第三方字体或海外 CDN 依赖，海内外直连秒开。
 
-## 数据来源（截至 2026-12-16 实测）
+## 数据来源（截至 2026-12-26 实测）
 
-- **能力评分**：[Artificial Analysis Intelligence Index v5.0.2](https://artificialanalysis.ai/leaderboards/models)
+- **能力评分**：[Artificial Analysis Intelligence Index v5.1.1](https://artificialanalysis.ai/leaderboards/models)
 - **算力估算**：Center for Technology & Statecraft（CTS）2026 年 12 月报告 [《A US-China Net Assessment in AI Compute》](https://techstatecraft.org/compute/) 对 2026 年底各家可用等效 NVIDIA B300（B300e）的中位数估算
 
 ## 功能特性

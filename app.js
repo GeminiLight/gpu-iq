@@ -23,8 +23,8 @@
   };
 
   var PRESETS = [
-    { id: 'p1', key: 'preset1', target: 'bytedance', aa: 48, compute: 35 },
-    { id: 'p2', key: 'preset2', target: 'deepseek', aa: 52, compute: 3.5 },
+    { id: 'p1', key: 'preset1', target: 'bytedance', aa: 45, compute: 35 },
+    { id: 'p2', key: 'preset2', target: 'deepseek', aa: 48, compute: 3.5 },
     { id: 'p3', key: 'preset3', target: 'deepseek', aa: 65, compute: 180 }
   ];
 
@@ -206,7 +206,7 @@
 
   function kimiRatioOf(all) {
     var k = all.find(function (m) { return m.id === 'kimi'; });
-    return k && k.ratio ? k.ratio : 14.24;
+    return k && k.ratio ? k.ratio : 13.33;
   }
 
   function sandboxSummaryParts(all) {
@@ -1264,10 +1264,10 @@
     }
 
     var top = leaderOf(all);
-    var leaderRatio = top && top.ratio ? top.ratio : 14.24;
+    var leaderRatio = top && top.ratio ? top.ratio : 13.33;
     var maxRatio = all.reduce(function (mx, m) {
       return m.ratio != null && m.ratio > mx ? m.ratio : mx;
-    }, 14.24);
+    }, 13.33);
     var maxAa = Math.max(70, all.reduce(function (mx, m) { return m.aa != null && m.aa > mx ? m.aa : mx; }, 70));
     var maxLogComp = Math.log10(Math.max(200, all.reduce(function (mx, m) { return m.compute != null && m.compute > mx ? m.compute : mx; }, 200)));
 
@@ -1423,7 +1423,7 @@
       return a.isYou ? -1 : 1;
     });
 
-    var maxR = Math.max(14.24, ranked[0].ratio);
+    var maxR = Math.max(13.33, ranked[0].ratio);
     var idx = ranked.findIndex(function (x) { return x.isYou; });
     var start = Math.max(0, Math.min(idx - 2, ranked.length - 5));
     var slice = ranked.slice(start, start + 5);
@@ -1445,9 +1445,9 @@
 
   function tierNoteFor(ratio, rank) {
     if (rank === 1) return t('tierTop1');
-    if (ratio >= 9.55) return t('tierCnStartup');
-    if (ratio >= 3.91) return t('tierCnBig');
-    if (ratio > 0.45) return t('tierAboveUs');
+    if (ratio >= 8.41) return t('tierCnStartup');
+    if (ratio >= 3.55) return t('tierCnBig');
+    if (ratio > 0.42) return t('tierAboveUs');
     return t('tierUsMega');
   }
 
