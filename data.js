@@ -9,7 +9,7 @@
   window.ZKB_DATA = {
     asOf: '2026-12-26',
     version: 'AA v5.1.1',
-    canonicalUrl: 'https://gpuiq.tianfu.wang/',
+    canonicalUrl: 'https://gpuiq.benzhi.im/',
     regions: [
       { id: 'all', key: 'filterAll' },
       { id: 'cn', key: 'filterCn' },
